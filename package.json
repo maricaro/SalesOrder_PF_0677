@@ -1,0 +1,16 @@
+{
+  "name": "SALES_ORDER_0677",
+  "version": "1.0.0",
+  "description": "Sales Order - Service OData V4",
+  "dependencies": {
+    "@sap/cds": "^9.6.1",
+    "express": "^4.22.1"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2"
+  },
+  "scripts": {
+    "start": "cds-serve"
+  },
+  "private": true
+}
