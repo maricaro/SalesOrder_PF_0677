@@ -7,7 +7,7 @@ using {
         sap.common.Currencies,
         sap.common.CodeList
 } from '@sap/cds/common';
-
+  
 
 entity Header : cuid, managed {
         SalesO       : String(10);
@@ -19,9 +19,12 @@ entity Header : cuid, managed {
         DELIVERYDATE : String(10);
         ORDERSTATUS  : Association to Status; //statu_code
         RATING       : Decimal(3, 2);
-        IMAGEURL     : String;        
+        IMAGEURL     : LargeBinary  @Core.MediaType: imageType  @UI.IsImage;
+        imageType    : String       @Core.IsMediaType;       
         toItem       : Composition of many Items
-                               on toItem.salesOrder = $self;
+                               on toItem.SalesO = $self;
+        toReviews    : Composition of many Reviews
+                               on toReviews.SalesO = $self;                                  
 };
 
 entity Items : cuid, managed {
@@ -34,8 +37,9 @@ entity Items : cuid, managed {
         WIDTH            : Decimal(13, 3);
         DEPTH            : Decimal(12, 2);
         QUANTITY         : Decimal(16, 2);
+        UNITOFMEASURE    : String default 'KG';
         CURRENCY         : Association to Currencies;
-        salesOrder       : Association to Header;
+        SalesO           : Association to Header;     
 };
 
 entity Status : CodeList {
@@ -47,4 +51,10 @@ entity Status : CodeList {
         criticality : Int16; // 1,2,3,5
 };
 
- 
+entity Reviews : cuid {
+    rating     : Decimal(3, 2);
+    date       : Date;
+    user       : String(20);
+    reviewText : LargeString;
+    SalesO     : Association to Header; //SalesO_ID
+};

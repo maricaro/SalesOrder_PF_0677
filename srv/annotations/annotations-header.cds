@@ -1,5 +1,9 @@
 using {Header as service} from '../service'; 
 
+using from './annotations-items';
+using from './annotations-reviews';
+
+
 // Titulos
 annotate service.Header with {
     SalesO      @title : 'Sales Order';
@@ -34,19 +38,19 @@ annotate service.Header with @(
             Value: SalesO
         }
     },
-
+//-------------------------------------
 // Filtros - Selection Fields
     UI.SelectionFields                : [
         SalesO,
         COUNTRY,
         CREATEON,
-        ORDERSTATUS_code        
+        ORDERSTATUS_code         
     ],
-
+//------------------------------------ 
 // Line ITEM
  UI.LineItem : [
     {
-        $Type : 'UI.DataField',
+        $Type : 'UI.DataField', 
         Value : SalesO
     },        
     {
@@ -92,12 +96,93 @@ annotate service.Header with @(
             }             
     },                         
  ],
-
+//------------------------------------------
     UI.DataPoint                      : {
         $Type        : 'UI.DataPointType',
         Value        : RATING,
         Visualization: #Rating,
         Title        : 'Star Ratings'
     },
+//------------------------------------------    
+//    FieldGroup
+     UI.FieldGroup #Image: {
+         $Type : 'UI.FieldGroupType',
+         Data : [
+             {
+                 $Type : 'UI.DataField',
+                 Value : IMAGEURL,
+                 Label: ''
+             },   
+         ],
+     },
+//*************************************
+     UI.FieldGroup #Delivery: {
+         $Type : 'UI.FieldGroupType',
+         Data : [
+             {
+                 $Type : 'UI.DataField',
+                 Value : DELIVERYDATE,
+                 Label: ''
+             },   
+         ],
+     },
+//*************************************
+     UI.FieldGroup #Status: {
+         $Type : 'UI.FieldGroupType',
+         Data : [
+             {
+                 $Type : 'UI.DataField',
+                 Value : ORDERSTATUS_code,
+                 Criticality: ORDERSTATUS.criticality ,
+                 Label      : '',   
+
+             },                
+         ],
+     },     
+//----------------------------------------------
+//    HeaderFacets
+    UI.HeaderFacets                   : [
+        {
+             $Type : 'UI.ReferenceFacet',
+             Target : '@UI.FieldGroup#Image',
+             Label : 'Image'
+         },
+//*************************************
+        {
+             $Type : 'UI.ReferenceFacet',
+             Target : '@UI.FieldGroup#Delivery',
+             Label : 'Delivery Date'
+         },
+//*************************************
+        {
+             $Type : 'UI.ReferenceFacet',
+             Target : '@UI.FieldGroup#Status',
+             Label : 'Availability'
+         },         
+//*************************************
+        {
+            $Type : 'UI.ReferenceFacet',
+            Target: '@UI.DataPoint'
+        },
+    ],
+
+//--------------------------------------------------
+//    Facets
+    UI.Facets  : [
+        {
+            $Type : 'UI.ReferenceFacet',
+            //Target : 'toItem/@UI.FieldGroup#TechnicalData',
+            Target : 'toItem/@UI.LineItem',
+            Label : 'Technical Data'
+        },
+        {
+            $Type : 'UI.ReferenceFacet',
+            Target: 'toReviews/@UI.LineItem',
+            Label : 'Reviews',
+            ID : 'toReviews'
+        }        
+    ]
+
+
 ) ;
 
