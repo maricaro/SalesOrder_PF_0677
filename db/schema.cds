@@ -10,21 +10,26 @@ using {
   
 
 entity Header : cuid, managed {
-        SalesO       : String(10);
-        EMAIL        : String(40);
-        FIRSTNAME    : String(40);
-        LASTNAME     : String(40);
-        COUNTRY      : String(30);
-        CREATEON     : String(10);
-        DELIVERYDATE : String(10);
-        ORDERSTATUS  : Association to Status; //statu_code
-        RATING       : Decimal(3, 2);
-        IMAGEURL     : LargeBinary  @Core.MediaType: imageType  @UI.IsImage;
-        imageType    : String       @Core.IsMediaType;       
-        toItem       : Composition of many Items
+        SalesO        : String(10);
+        EMAIL         : String(40);
+        FIRSTNAME     : String(40);
+        LASTNAME      : String(40);
+        COUNTRY       : String(30);
+        CREATEON      : String(10);
+        DELIVERYDATE  : String(10);
+        ORDERSTATUS   : Association to Status; //statu_code
+        RATING        : Decimal(3, 2);
+        IMAGEURL      : LargeBinary  @Core.MediaType: imageType  @UI.IsImage;
+        imageType     : String       @Core.IsMediaType;       
+        toItem        : Composition of many Items
                                on toItem.SalesO = $self;
-        toReviews    : Composition of many Reviews
-                               on toReviews.SalesO = $self;                                  
+        toReviews     : Composition of many Reviews
+                               on toReviews.SalesO = $self;    
+        toInventories : Composition of many Inventories
+                        on toInventories.SalesO = $self;
+        toSales       : Composition of many Sales
+                        on toSales.SalesO = $self;                        
+
 };
 
 entity Items : cuid, managed {
@@ -57,4 +62,22 @@ entity Reviews : cuid {
     user       : String(20);
     reviewText : LargeString;
     SalesO     : Association to Header; //SalesO_ID
+};
+
+entity Inventories : cuid {
+    stockNumber : String(12);
+    min         : Integer;
+    max         : Integer;
+    target      : Integer;
+    quantity    : Decimal(6, 3);
+    baseUnit    : String default 'EA';
+    SalesO      : Association to Header; // SalesO_ID
+};
+
+entity Sales : cuid {
+    month         : String(20);
+    monthCode     : String(2);
+    year          : String(4);
+    quantitySales : Integer;
+    SalesO        : Association to Header;
 };

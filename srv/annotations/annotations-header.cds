@@ -2,7 +2,10 @@ using {Header as service} from '../service';
 
 using from './annotations-items';
 using from './annotations-reviews';
+using from './annotations-Inventories';
+using from './annotations-sales';
 
+annotate service.Header with @odata.draft.enabled;
 
 // Titulos
 annotate service.Header with {
@@ -13,14 +16,8 @@ annotate service.Header with {
     COUNTRY     @title : 'Country';    
     ORDERSTATUS @title : 'Order Status';
     RATING      @title: 'Rating';
-    
+    IMAGEURL    @title: 'Image';
 }
-
-//annotate service.Products with {
-//    supplier    @Common: {
-//        Text           : supplier.supplierName,
-//    };
-//};
 
 annotate service.Header with @(
 
@@ -49,6 +46,10 @@ annotate service.Header with @(
 //------------------------------------ 
 // Line ITEM
  UI.LineItem : [
+    {
+        $Type : 'UI.DataField',
+            Value : IMAGEURL
+    },    
     {
         $Type : 'UI.DataField', 
         Value : SalesO
@@ -115,6 +116,31 @@ annotate service.Header with @(
              },   
          ],
      },
+    UI.FieldGroup #Availability       : {
+        $Type: 'UI.FieldGroupType',
+        Data : [{
+            $Type      : 'UI.DataField',
+            Value      : ORDERSTATUS,
+            Criticality: ORDERSTATUS.criticality,
+            Label      : '',
+            @Common.FieldControl : {
+                $edmJson: {
+                    $If: [
+                        {
+                            $Eq: [
+                                {
+                                    $Path: 'IsActiveEntity'
+                                },
+                                false
+                            ]
+                        },
+                        1,
+                        3
+                    ]
+                }
+            }
+        }]
+    },     
 //*************************************
      UI.FieldGroup #Delivery: {
          $Type : 'UI.FieldGroupType',
@@ -156,7 +182,7 @@ annotate service.Header with @(
 //*************************************
         {
              $Type : 'UI.ReferenceFacet',
-             Target : '@UI.FieldGroup#Status',
+             Target : '@UI.FieldGroup#Availability', //Status',
              Label : 'Availability'
          },         
 //*************************************
@@ -164,6 +190,7 @@ annotate service.Header with @(
             $Type : 'UI.ReferenceFacet',
             Target: '@UI.DataPoint'
         },
+
     ],
 
 //--------------------------------------------------
@@ -180,6 +207,18 @@ annotate service.Header with @(
             Target: 'toReviews/@UI.LineItem',
             Label : 'Reviews',
             ID : 'toReviews'
+        },
+        {
+            $Type : 'UI.ReferenceFacet',
+            Target: 'toInventories/@UI.LineItem',
+            Label : 'Inventory Information',
+            ID : 'toInventories'
+        },
+        {
+            $Type : 'UI.ReferenceFacet',
+            Target : 'toSales/@UI.Chart',
+            Label : 'Sales',
+            ID : 'toSales'
         }        
     ]
 
