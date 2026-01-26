@@ -81,3 +81,10 @@ entity Sales : cuid {
     quantitySales : Integer;
     SalesO        : Association to Header;
 };
+
+entity Options : CodeList {
+    key code : String(10) enum {
+            A = 'Add';
+            D = 'Discount'
+        }
+}

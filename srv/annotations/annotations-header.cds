@@ -39,7 +39,6 @@ annotate service.Header with @(
 // Filtros - Selection Fields
     UI.SelectionFields                : [
         SalesO,
-        COUNTRY,
         CREATEON,
         ORDERSTATUS_code         
     ],
@@ -69,7 +68,7 @@ annotate service.Header with @(
                 $Type: 'HTML5.CssDefaultsType',
                 width: '10rem'
             }             
-    },   
+    },           
     {
         $Type : 'UI.DataField',
         Value : EMAIL,        
@@ -85,6 +84,7 @@ annotate service.Header with @(
        {
         $Type       : 'UI.DataField',
         Value       : ORDERSTATUS.name,
+        Label       : 'Status',
         Criticality : ORDERSTATUS.criticality
     }, 
     {
@@ -106,6 +106,55 @@ annotate service.Header with @(
     },
 //------------------------------------------    
 //    FieldGroup
+//*************************************
+    UI.FieldGroup #LASTNAME: {
+         $Type : 'UI.FieldGroupType',
+         Data : [
+             {
+                 $Type : 'UI.DataField',
+                 Value : LASTNAME,
+                 Label: ''
+             },   
+                 
+         ],
+     }, 
+//*************************************
+    UI.FieldGroup #EMAIL: {
+         $Type : 'UI.FieldGroupType',
+         Data : [
+             {
+                 $Type : 'UI.DataField',
+                 Value : EMAIL,
+                 Label: ''
+             },   
+                 
+         ],
+     },      
+//*************************************
+    UI.FieldGroup #COUNTRY: {
+         $Type : 'UI.FieldGroupType',
+         Data : [
+             {
+                 $Type : 'UI.DataField',
+                 Value : COUNTRY,
+                 Label: ''
+             },   
+                 
+         ],
+     },           
+ //*************************************
+    UI.FieldGroup #ORDERSTATUS: {
+         $Type : 'UI.FieldGroupType',
+         Data : [
+             {
+                 $Type : 'UI.DataField',
+                 Value : ORDERSTATUS,
+                 Label: ''
+             },   
+                 
+         ],
+     },                    
+//*************************************
      UI.FieldGroup #Image: {
          $Type : 'UI.FieldGroupType',
          Data : [
@@ -116,6 +165,7 @@ annotate service.Header with @(
              },   
          ],
      },
+//*************************************     
     UI.FieldGroup #Availability       : {
         $Type: 'UI.FieldGroupType',
         Data : [{
@@ -160,7 +210,7 @@ annotate service.Header with @(
                  $Type : 'UI.DataField',
                  Value : ORDERSTATUS_code,
                  Criticality: ORDERSTATUS.criticality ,
-                 Label      : '',   
+                 Label      : 'Status',   
 
              },                
          ],
@@ -168,6 +218,12 @@ annotate service.Header with @(
 //----------------------------------------------
 //    HeaderFacets
     UI.HeaderFacets                   : [
+    /*    {
+             $Type : 'UI.ReferenceFacet',
+             Target : '@UI.FieldGroup#Data', 
+             Label : ''
+         },     */        
+//*************************************        
         {
              $Type : 'UI.ReferenceFacet',
              Target : '@UI.FieldGroup#Image',
@@ -176,13 +232,37 @@ annotate service.Header with @(
 //*************************************
         {
              $Type : 'UI.ReferenceFacet',
+             Target : '@UI.FieldGroup#LASTNAME',
+             Label : 'Last Name'
+         },
+//*************************************   
+        {
+             $Type : 'UI.ReferenceFacet',
+             Target : '@UI.FieldGroup#EMAIL',
+             Label : 'Email'
+         },
+//*************************************      
+        {
+             $Type : 'UI.ReferenceFacet',
+             Target : '@UI.FieldGroup#COUNTRY',
+             Label : 'Country'
+         },
+//*************************************      
+       /* {
+             $Type : 'UI.ReferenceFacet',
+             Target : '@UI.FieldGroup#ORDERSTATUS',
+             Label : 'Order Status'
+         },   */
+//************************************* 
+        {
+             $Type : 'UI.ReferenceFacet',
              Target : '@UI.FieldGroup#Delivery',
              Label : 'Delivery Date'
          },
 //*************************************
         {
              $Type : 'UI.ReferenceFacet',
-             Target : '@UI.FieldGroup#Availability', //Status',
+             Target : '@UI.FieldGroup#Availability', 
              Label : 'Availability'
          },         
 //*************************************
@@ -190,6 +270,7 @@ annotate service.Header with @(
             $Type : 'UI.ReferenceFacet',
             Target: '@UI.DataPoint'
         },
+//*************************************
 
     ],
 

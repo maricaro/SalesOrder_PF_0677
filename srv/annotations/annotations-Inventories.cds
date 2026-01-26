@@ -93,7 +93,7 @@ annotate service.Inventories with @(
             },
             {
                 $Type: 'UI.DataField',
-                Value: quantity
+                Value: QUANTITY
             }
         ]
     },
