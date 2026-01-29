@@ -2,9 +2,10 @@
 
 module.exports = class Header extends cds.ApplicationService {
 
-    init () {
+   async init () { //async 
 
-        const {Header, Inventories} = this.entities;
+        const {Header, Inventories, VH_Supplier} = this.entities; //, VH_Supplier
+        const bp = await cds.connect.to("API_BUSINESS_PARTNER");
 
         //CREATE  --> NEW
         //UPDATE
@@ -13,6 +14,16 @@ module.exports = class Header extends cds.ApplicationService {
 
         //before,on,after
 
+        
+      this.on('READ', VH_Supplier, async (req) => {
+            return await bp.tx(req).send({
+                query: req.query,
+                headers: {
+                    apikey: process.env.APIKEY
+                }
+            });
+        });
+        
         this.before('NEW', Header.drafts, async (req) => {
             req.data.detail??= {
                 UNITOFMEASURE: 'EA',

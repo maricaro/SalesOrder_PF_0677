@@ -17,7 +17,26 @@ annotate service.Header with {
     ORDERSTATUS @title : 'Order Status';
     RATING      @title: 'Rating';
     IMAGEURL    @title: 'Image';
+    rsupplier   @title: 'Supplier (Remote)';
 }
+
+annotate service.Header with {
+        rsupplier @Common: {
+        ValueList : {
+            $Type : 'Common.ValueListType',
+            CollectionPath : 'VH_Supplier',
+            Parameters : [
+                {
+                    $Type : 'Common.ValueListParameterInOut',
+                    LocalDataProperty : rsupplier_Supplier,
+                    ValueListProperty : 'Supplier'
+                }
+            ]
+        }
+    }
+} 
+
+
 
 annotate service.Header with @(
 
@@ -95,7 +114,11 @@ annotate service.Header with @(
                 $Type: 'HTML5.CssDefaultsType',
                 width: '10rem'
             }             
-    },                         
+    },             
+        {
+        $Type : 'UI.DataField',
+        Value : rsupplier,        
+    },              
  ],
 //------------------------------------------
     UI.DataPoint                      : {
@@ -215,6 +238,19 @@ annotate service.Header with @(
              },                
          ],
      },     
+//*************************************      
+   UI.FieldGroup #RSupplier: {
+         $Type : 'UI.FieldGroupType',
+         Data : [
+             {
+                 $Type : 'UI.DataField',
+                 Value : rsupplier_Supplier,
+                 Label: ''
+             },   
+                 
+         ],
+     },
+    
 //----------------------------------------------
 //    HeaderFacets
     UI.HeaderFacets                   : [
@@ -264,6 +300,12 @@ annotate service.Header with @(
              $Type : 'UI.ReferenceFacet',
              Target : '@UI.FieldGroup#Availability', 
              Label : 'Availability'
+         },         
+//*************************************
+       {
+             $Type : 'UI.ReferenceFacet',
+             Target : '@UI.FieldGroup#RSupplier', 
+             Label : 'Supplier'
          },         
 //*************************************
         {

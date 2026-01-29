@@ -1,4 +1,5 @@
 using { com.logaligroup as entities } from '../db/schema';
+using {API_BUSINESS_PARTNER as bp} from './external/API_BUSINESS_PARTNER';
 
 service Header {
     type form {
@@ -56,5 +57,14 @@ service Header {
 
     @readonly
     entity VH_Options       as projection on entities.Options;
+
+    /** Services OData - Remote */
+
+    @readonly
+    entity VH_Supplier as projection on bp.A_Supplier {
+        key Supplier,
+            SupplierFullName as FullName,
+            SupplierName
+    };
 
 }

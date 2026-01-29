@@ -8,6 +8,7 @@ using {
         sap.common.CodeList
 } from '@sap/cds/common';
   
+ using {API_BUSINESS_PARTNER as bp} from '../srv/external/API_BUSINESS_PARTNER';
 
 entity Header : cuid, managed {
         SalesO        : String(10);
@@ -20,7 +21,9 @@ entity Header : cuid, managed {
         ORDERSTATUS   : Association to Status; //statu_code
         RATING        : Decimal(3, 2);
         IMAGEURL      : LargeBinary  @Core.MediaType: imageType  @UI.IsImage;
-        imageType     : String       @Core.IsMediaType;       
+        imageType     : String       @Core.IsMediaType;   
+      //supplier      : Association to Suppliers; //supplier_ID    
+      rsupplier     : Association to bp.A_Supplier;           //rsupplier - rsupplier_Supplier
         toItem        : Composition of many Items
                                on toItem.SalesO = $self;
         toReviews     : Composition of many Reviews
@@ -28,7 +31,7 @@ entity Header : cuid, managed {
         toInventories : Composition of many Inventories
                         on toInventories.SalesO = $self;
         toSales       : Composition of many Sales
-                        on toSales.SalesO = $self;                        
+                        on toSales.SalesO = $self;                                      
 
 };
 
@@ -45,6 +48,12 @@ entity Items : cuid, managed {
         UNITOFMEASURE    : String default 'KG';
         CURRENCY         : Association to Currencies;
         SalesO           : Association to Header;     
+};
+
+entity Suppliers : cuid {
+    supplier     : String(10);
+    supplierName : String(40);
+    webAddress   : String(250);
 };
 
 entity Status : CodeList {
